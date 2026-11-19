@@ -11,3 +11,10 @@ services:
     network_mode: host
     volumes:
       - 'settings:/data' # Only required if using PERSISTENT flag (see below)
+
+  sut:
+    build: sut
+    network_mode: host
+    restart: no
+    depends_on:
+      - browser
