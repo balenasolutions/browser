@@ -1,4 +1,49 @@
 - commits:
+    - subject: Rebrand the default page with the new balena logo and palette
+      hash: 7b6fa09a2feafb5cbb40d7553807fbe754e73f81
+      body: |
+        Replace the navbar logo with the new balena wordmark in warm white
+        ink on a plum black navbar, shown at 22px as the new SVG has no
+        built-in padding. Add an SVG favicon of the balena b that switches
+        to the light ink on dark browser themes.
+
+        Restyle the page in the brand palette, matching wifi-connect's
+        captive portal: plum black text on warm white, a mushroom header
+        band, a plum black footer, 1px linework, and an orange underline on
+        headings. Fonts stay as the system stack, so the page loads nothing
+        extra.
+
+        Remove the navbar toggler, which targeted a menu that doesn't exist
+        and showed a dead button on screens narrower than 992px.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Sam Duffield
+      nested: []
+    - subject: Pin Debian base by digest and update Node.js and npm
+      hash: c2ca6c73c238e1596e326aa54fe58eee91534d03
+      body: |
+        Move the base from debian:13.2-slim to 13.8-slim, pinned by its
+        multi-arch index digest. The 13.2 base shipped perl, glibc, zlib,
+        krb5, sqlite3 and other packages with fixes already in trixie.
+        Rebuilding also pulls the current chromium from trixie-security on
+        generic targets; Raspberry Pi targets keep sourcing it from the
+        Raspberry Pi archive.
+
+        Bump Node.js to 22.24.0 and npm to 11.21.3. npm 11.21.3 bundles
+        fixed tar, minimatch, glob, sigstore, pacote, ip-address and
+        picomatch, and no longer ships cross-spawn or @isaacs/brace-expansion.
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: rahul-thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+        signed-off-by: rahul-thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+      author: Rahul Thakoor
+      nested: []
+  version: 3.0.5
+  title: ""
+  date: 2026-12-14T18:53:33.260Z
+- commits:
     - subject: Update Node.js and require patched ca-certificates
       hash: c28e400a380888cfb07b447e98dd08e0d00cc59c
       body: |
