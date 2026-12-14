@@ -1,0 +1,66 @@
+/*
+ * balena brand palette for the default page, applied over Bootstrap.
+ * Matches the wifi-connect captive portal: plum black text on warm white,
+ * a plum black navbar with the warm white logo, 1px linework and an orange
+ * heading underline. Orange stays an accent, as white text on it is under 3:1.
+ *
+ * Fonts stay as Bootstrap's system stack, so the page loads nothing extra.
+ */
+:root {
+  --warm-white: #fbf4ee;
+  --mushroom: #e9dcd3;
+  --plum-black: #27212a;
+  --orange: #ff6e30;
+  /* Brand linework: plum black at 50% over warm white, as a solid colour */
+  --line: #918a8c;
+}
+
+body {
+  background: var(--warm-white);
+  color: var(--plum-black);
+  letter-spacing: 0.02em;
+}
+
+/* Navbar: plum black with the warm white wordmark */
+#mainNav {
+  background: var(--plum-black);
+}
+
+/* The new SVG has no built-in padding, so it is shown smaller than the old one */
+#mainNav .navbar-brand img {
+  display: block;
+  height: 22px;
+}
+
+header {
+  background: var(--mushroom);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Headings: heavy weight with the brand's orange underline */
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--plum-black);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+code {
+  color: var(--plum-black);
+  background: var(--mushroom);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+
+blockquote {
+  border-left: 1px solid var(--line);
+  padding-left: 1rem;
+}
+
+footer {
+  background: var(--plum-black);
+  color: var(--warm-white);
+}
